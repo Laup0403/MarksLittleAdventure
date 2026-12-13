@@ -374,6 +374,12 @@ end
 
 function chapter7draw()
     if chapter == 7 then
+        if Player.y <= -100 then
+            chapter = 5
+            Map:change('assets/maps/chapter5.lua')
+            Player:spawnOnMap("Rainbow")
+        end
+
         if Player.y >= 6000 and not photo.shown then
             if not waited then
                 love.timer.sleep(4.0)
@@ -400,10 +406,6 @@ function chapter7draw()
             Textbox:output("Groaßmutta", "Not so fast, Buab", function()
                 state = "end"
             end)
-        elseif Player.y <= 10 then
-            chapter = 5
-            Map:change('assets/maps/chapter5.lua')
-            Player:spawnOnMap("Rainbow")
         end
     end
 end
