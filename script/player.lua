@@ -31,16 +31,16 @@ function player:move(dt)
         local vx, vy = 0, 0
 
         if love.keyboard.isDown("d") then
-            vx = vx + 1
+            vx = 1
         end
         if love.keyboard.isDown("a") then
-            vx = vx - 1
+            vx = -1
         end
         if love.keyboard.isDown("s") then
-            vy = vx + 1
+            vy = 1
         end
         if love.keyboard.isDown("w") then
-            vy = vx - 1
+            vy = -1
         end
 
         -- normalize

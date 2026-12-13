@@ -9,6 +9,7 @@ function love.load()
     Map = require 'script.map'
     Textbox = require 'script.textbox'
     Anim8 = require 'lib.anim8'
+    Music = require 'script.music'
 
     setupGraphic()
 

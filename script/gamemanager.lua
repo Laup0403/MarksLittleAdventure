@@ -80,6 +80,8 @@ local function chapter2()
                 chapter = 4
                 Map:change('assets/maps/chapter4.lua')
                 Player:spawnOnMap("House")
+                Music.bruder:stop()
+                Music.hans:play()
             else
                 Textbox:output("Mark", "Wait I need to feed\nthe cat!")
             end
@@ -87,6 +89,7 @@ local function chapter2()
     elseif Player.area == "Cat" then
         Interact()
         if TextReady() then
+            Music.katze:play()
             if catFeeded then
                 Textbox:output("", "He's happy to see you")
             elseif catFood then
@@ -160,6 +163,8 @@ local function chapter4()
             chapter = 2
             Map:change('assets/maps/chapter2.lua')
             Player:spawnOnMap("Door")
+            Music.hans:stop()
+            Music.bruder:play()
         end
     elseif Player.area == "Picnic" then
         Interact()
@@ -254,6 +259,8 @@ local function chapter5()
                 chapter = 6
                 Map:change('assets/maps/chapter6.lua')
                 Player:spawnOnMap("Door")
+                Music.hans:stop()
+                Music.bruder:play()
             else
                 Textbox:output("", "On the door is written,\nthat the shop opens\nat 10 o' clock")
             end
@@ -315,6 +322,7 @@ local function chapter5()
         if Player.legs.x <= Player.x then
             Player.legs.x = Player.legs.x + 5
         else
+            Music.einhorn:play()
             local ox, oy = Player.x, Player.y
             Player.legs.x = Player.x
             unicorn = true
@@ -328,6 +336,7 @@ local function chapter5()
             world:addCollisionClass("Player", { ignores = { "Area" } })
             Map:spawnColliders()
             Player:spawn(ox, oy)
+            level = 9
         end
     end
 
@@ -369,6 +378,8 @@ local function chapter6()
         chapter = 5
         Map:change('assets/maps/chapter5.lua')
         Player:spawnOnMap("Shop")
+        Music.bruder:stop()
+        Music.hans:play()
     end
 end
 
@@ -389,6 +400,7 @@ function chapter7draw()
             if photo.o < 1 and not photo.show then
                 photo.o = photo.o + 0.005
             elseif not photo.show then
+                Music.kohler:play()
                 love.timer.sleep(3.0)
                 photo.show = true
             elseif photo.o > 0 then
@@ -396,6 +408,7 @@ function chapter7draw()
             else
                 photo.shown = true
                 Player.canMove = true
+                level = 10
             end
 
             love.graphics.setColor(1, 1, 1, photo.o)
@@ -403,8 +416,9 @@ function chapter7draw()
             love.graphics.setColor(1, 1, 1, 1)
         elseif Player.y >= 10790 then
             Player.canMove = false
+            level = 11
             Textbox:output("Groaßmutta", "Not so fast, Buab", function()
-                state = "end"
+                state = "end"; Music.hans:stop(); Music.theo:play()
             end)
         end
     end
@@ -447,6 +461,7 @@ function IntroState()
             intro = 3
         elseif intro == 3 then
             state = "ingame"
+            Music.bruder:play()
         end
     end
 end
